@@ -76,6 +76,8 @@ const vaultWindows = new Set(),
   showWindows = () => {
     log(LOG_SHOWING_WINDOWS);
     getWindows().forEach((win) => {
+      // show() doesn't un-minimise a window on windows
+      if (win.isMinimized()) win.restore();
       if (maximizedWindows.has(win)) win.maximize();
       else win.show();
       win.focus();
