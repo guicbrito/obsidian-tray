@@ -1,5 +1,7 @@
 <img alt="" src="tray.png" align="right"  height="128px">
 
+> **Fork note:** this is my personal build of [dragonwocky/obsidian-tray](https://github.com/dragonwocky/obsidian-tray) (plugin id `tray-patched`, so the community updater leaves it alone). I needed it because double-clicking a `.md` file did nothing while Obsidian sat in the tray. It includes [#78](https://github.com/dragonwocky/obsidian-tray/pull/78), so launching Obsidian again brings the window back, and a fix that restores minimised windows too. On Windows, "Hide on launch" now only applies when Obsidian starts at login, so opening a file while Obsidian is closed shows the window.
+
 **Tray** is an [Obsidian](https://obsidian.md/) plugin that can be used to launch the app
 on system startup and run it in the background, adding global hotkeys and a tray menu to
 toggle window visibility and create quick notes from anywhere in your operating system.
