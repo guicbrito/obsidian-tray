@@ -1,10 +1,10 @@
 {
-  "id": "tray",
-  "name": "Tray",
+  "id": "tray-patched",
+  "name": "Tray (patched)",
   "author": "dragonwocky",
   "authorUrl": "https://dragonwocky.me/",
-  "description": "Run Obsidian from the system tray for customisable window management & global quick notes",
-  "version": "0.3.5",
+  "description": "Personal fork of dragonwocky's Tray: also restores the window when Obsidian is launched again (double-clicked .md files, obsidian:// links, shortcuts).",
+  "version": "0.3.6",
   "isDesktopOnly": true,
   "minAppVersion": "1.0.0"
 }
