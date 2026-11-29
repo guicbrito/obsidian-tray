@@ -4,7 +4,7 @@
   "author": "dragonwocky",
   "authorUrl": "https://dragonwocky.me/",
   "description": "Personal fork of dragonwocky's Tray: also restores the window when Obsidian is launched again (double-clicked .md files, obsidian:// links, shortcuts).",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "isDesktopOnly": true,
   "minAppVersion": "1.0.0"
 }

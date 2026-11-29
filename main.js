@@ -98,7 +98,11 @@ const vaultWindows = new Set(),
     else showWindows();
   };
 
-const onSecondInstance = () => showWindows(),
+const onSecondInstance = () => {
+    // a launch during startup cancels a pending hide-on-launch
+    window.trayLaunchHandled = true;
+    showWindows();
+  },
   onWindowClose = (event) => event.preventDefault(),
   onWindowUnload = (event) => {
     log(LOG_WINDOW_CLOSE);
@@ -134,7 +138,29 @@ const hideTaskbarIcons = () => {
     app.setLoginItemSettings({
       openAtLogin: launchOnStartup,
       openAsHidden: runInBackground && hideOnLaunch,
+      // windows: mark login launches so "hide on launch" can skip others
+      ...(process.platform === "win32" ? { args: [STARTUP_FLAG] } : {}),
     });
+  };
+
+// on windows, only hide on launch when started by the login item, so
+// launching obsidian by opening a file, a link or a shortcut shows it.
+// other platforms keep the original hide-on-every-launch behaviour
+const STARTUP_FLAG = "--tray-startup",
+  wasLaunchedAtStartup = () => {
+    if (process.platform !== "win32") return true;
+    try {
+      return require("electron").remote.process.argv.includes(STARTUP_FLAG);
+    } catch {
+      return true;
+    }
+  },
+  hideOnLaunch = () => {
+    // once per window: re-enabling the plugin shouldn't hide it again,
+    // and a file opened while the vault was loading wins over hiding
+    if (window.trayLaunchHandled) return;
+    window.trayLaunchHandled = true;
+    if (wasLaunchedAtStartup()) hideWindows();
   };
 
 const cleanup = () => {
@@ -262,9 +288,10 @@ const OPTIONS = [
   {
     key: "hideOnLaunch",
     desc: `
-      Minimises Obsidian automatically whenever the app is launched. If the
-      "Run in background" option is enabled, windows will be hidden to the system
-      tray/menubar instead of minimised to the taskbar/dock.
+      Minimises Obsidian automatically whenever the app is launched (on Windows,
+      only when launched on login). If the "Run in background" option is enabled,
+      windows will be hidden to the system tray/menubar instead of minimised to
+      the taskbar/dock.
     `,
     type: "toggle",
     default: false,
@@ -462,7 +489,7 @@ class TrayPlugin extends obsidian.Plugin {
     if (settings.runInBackground) interceptWindowClose();
     if (settings.hideTaskbarIcon) hideTaskbarIcons();
     if (settings.hideOnLaunch) {
-      this.registerEvent(this.app.workspace.onLayoutReady(hideWindows));
+      this.app.workspace.onLayoutReady(hideOnLaunch);
     }
 
     // add as command: can be called from command palette
